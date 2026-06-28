@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casey AI Weekly Review — Week of Jun 21–28, 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #1a1a2e;
+      background: #f7f8fc;
+      padding: 24px 16px 48px;
+    }
+
+    .page-wrap { max-width: 1080px; margin: 0 auto; }
+
+    /* ── Header ── */
+    .header {
+      background: #fff;
+      border: 1px solid #e2e5ef;
+      border-radius: 10px;
+      padding: 28px 32px 22px;
+      margin-bottom: 24px;
+    }
+    .header h1 { font-size: 22px; font-weight: 700; color: #16213e; margin-bottom: 4px; }
+    .header p  { color: #5a6282; font-size: 13px; }
+
+    /* ── Stat pills ── */
+    .stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      flex: 1 1 120px;
+      background: #fff;
+      border: 1px solid #e2e5ef;
+      border-radius: 8px;
+      padding: 16px 20px;
+      text-align: center;
+    }
+    .stat-card .num { font-size: 28px; font-weight: 700; }
+    .stat-card .lbl { font-size: 12px; color: #5a6282; margin-top: 2px; }
+    .num-total    { color: #16213e; }
+    .num-auto     { color: #198754; }
+    .num-escalate { color: #c0392b; }
+    .num-reopen   { color: #d97706; }
+    .num-gap      { color: #7c3aed; }
+
+    /* ── Section headings ── */
+    .section {
+      background: #fff;
+      border: 1px solid #e2e5ef;
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+    }
+    .section h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #16213e;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e9ecf4;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section h2 .icon { font-size: 18px; }
+
+    /* ── Tables ── */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    thead th {
+      background: #f0f2fa;
+      color: #3a4060;
+      font-weight: 600;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 2px solid #dde1ef;
+      white-space: nowrap;
+    }
+    tbody tr { border-bottom: 1px solid #eef0f7; }
+    tbody tr:hover { background: #fafbff; }
+    tbody td { padding: 9px 12px; vertical-align: top; }
+    .link-cell a { color: #2563eb; text-decoration: none; font-weight: 600; font-size: 12px; }
+    .link-cell a:hover { text-decoration: underline; }
+
+    /* ── Badges ── */
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-auto     { background: #d1fadf; color: #166534; }
+    .badge-escalate { background: #fee2e2; color: #991b1b; }
+    .badge-reopen   { background: #fef3c7; color: #92400e; }
+    .badge-gap-yes  { background: #ede9fe; color: #5b21b6; }
+    .badge-gap-min  { background: #eff6ff; color: #1d4ed8; }
+    .badge-gap-none { background: #f0fdf4; color: #166534; }
+    .badge-high     { background: #fee2e2; color: #991b1b; }
+    .badge-medium   { background: #fef3c7; color: #92400e; }
+    .badge-low      { background: #eff6ff; color: #1d4ed8; }
+    .badge-borderline { background: #fff7ed; color: #c2410c; }
+    .badge-solid    { background: #d1fadf; color: #166534; }
+
+    /* ── Auto-resolved cards ── */
+    .ar-grid { display: flex; flex-direction: column; gap: 10px; }
+    .ar-card {
+      border: 1px solid #e2e5ef;
+      border-radius: 8px;
+      padding: 14px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .ar-card .ar-link a { color: #2563eb; font-weight: 700; font-size: 12px; text-decoration: none; }
+    .ar-card .ar-link a:hover { text-decoration: underline; }
+    .ar-card .ar-body { flex: 1; }
+    .ar-card .ar-title { font-weight: 600; font-size: 13px; color: #16213e; margin-bottom: 3px; }
+    .ar-card .ar-summary { font-size: 13px; color: #3a4060; margin-bottom: 5px; }
+    .ar-card .ar-meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .ar-card .ar-verdict { font-size: 12px; color: #5a6282; }
+
+    /* ── Gap cards ── */
+    .gap-card {
+      border: 1px solid #e2e5ef;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+    .gap-card h3 { font-size: 14px; font-weight: 700; color: #16213e; margin-bottom: 6px; }
+    .gap-card .gap-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+    .gap-card .gap-desc { font-size: 13px; color: #3a4060; margin-bottom: 8px; }
+    .gap-card .article-box {
+      background: #f7f8fc;
+      border: 1px solid #e2e5ef;
+      border-radius: 6px;
+      padding: 10px 14px;
+    }
+    .gap-card .article-box .art-title { font-weight: 600; font-size: 12.5px; color: #2563eb; }
+    .gap-card .article-box .art-desc { font-size: 12px; color: #5a6282; margin-top: 2px; }
+    .gap-card .article-box .art-audience { font-size: 11px; color: #7c3aed; margin-top: 3px; }
+
+    /* ── Priority list ── */
+    .priority-list { list-style: none; padding: 0; }
+    .priority-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid #eef0f7;
+    }
+    .priority-list li:last-child { border-bottom: none; }
+    .priority-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #16213e;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .priority-content .p-title { font-weight: 600; font-size: 13.5px; color: #16213e; }
+    .priority-content .p-why { font-size: 12.5px; color: #5a6282; margin-top: 2px; }
+
+    /* ── Pattern callouts ── */
+    .pattern-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: #78350f;
+    }
+    .pattern-box strong { color: #92400e; }
+
+    /* ── Responsive ── */
+    @media (max-width: 700px) {
+      .section { padding: 16px 14px; }
+      thead th, tbody td { padding: 7px 8px; }
+      .ar-card { flex-direction: column; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- ── Header ── -->
+  <div class="header">
+    <h1>Casey AI — Weekly Conversation Review</h1>
+    <p>Week of <strong>June 21 – 28, 2026</strong> &nbsp;·&nbsp; All conversations closed where Fin (Casey) participated &nbsp;·&nbsp; Generated June 28, 2026</p>
+  </div>
+
+  <!-- ── Stats ── -->
+  <div class="stats">
+    <div class="stat-card"><div class="num num-total">16</div><div class="lbl">Conversations Closed</div></div>
+    <div class="stat-card"><div class="num num-auto">10</div><div class="lbl">Auto-Resolved by Casey</div></div>
+    <div class="stat-card"><div class="num num-escalate">6</div><div class="lbl">Escalated to Team</div></div>
+    <div class="stat-card"><div class="num num-reopen">7</div><div class="lbl">Had at Least 1 Reopen</div></div>
+    <div class="stat-card"><div class="num num-gap">8</div><div class="lbl">Knowledge Gaps Found</div></div>
+  </div>
+
+  <!-- ── SECTION 1: Table ── -->
+  <div class="section">
+    <h2><span class="icon">📋</span> Section 1 — Conversation Table</h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Conversation Link</th>
+            <th>Date Opened</th>
+            <th>Date Closed</th>
+            <th>Resolution Type</th>
+            <th>Summary</th>
+            <th>Knowledge Gap</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr>
+            <td>1</td>
+            <td class="link-cell"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474791761744" target="_blank">215474791761744</a></td>
+            <td>Jun 22</td>
+            <td>Jun 22</td>
+            <td><span class="badge badge-auto">Auto-resolved</span> <span class="badge badge-reopen">Reopened 1×</span></td>
+            <td>User couldn't get a third-party chat embed to display on their site; Casey answered with HTML block articles but conversation reopened before final close.</td>
+            <td><span class="badge badge-gap-yes">Yes</span></td>
+          </tr>
+
+          <tr>
+            <td>2</td>
+            <td class="link-cell"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474791908241" target="_blank">215474791908241</a></td>
+            <td>Jun 22</td>
+            <td>Jun 22</td>
+            <td><span class="badge badge-auto">Auto-resolved</span></td>
+            <td>User asked how to add or manage a chat widget on their CraftedStays site; Casey directed to HTML blocks and script articles and closed without escalation.</td>
+            <td><span class="badge badge-gap-min">Minor</span></td>
+          </tr>
+
+          <tr>
+            <td>3</td>
+            <td class="link-cell"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474737682118" target="_blank">215474737682118</a></td>
+            <td>Jun 17</td>
+            <td>Jun 22</td>
+            <td><span class="badge badge-auto">Auto-resolved</span> <span class="badge badge-reopen">Reopened 2×</span></td>
+            <td>User needed help publishing and formatting blog posts; took 5 days, 43 conversation turns, and 2 reopens before Casey finally closed it — a clear sign existing articles left gaps.</td>
+            <td><span class="badge badge-gap-yes">Yes</span></td>
+          </tr>
+
+          <tr>
+            <td>4</td>
+            <td class="link-cell"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474802862703" target="_blank">215474802862703</a></td>
+            <td>Jun 22</td>
+            <td>Jun 23</td>
+            <td><span class="badge badge-escalate">Escalated</span> <span class="badge badge-reopen">Reopened 1× · Merged</span></td>
+            <td>Active-live customer was confused about their flat fee billing structure; Casey's pricing article didn't fully resolve it, an admin escalated and the conversation was merged with another.</td>
+            <td><span class="badge badge-gap-yes">Yes</span></td>
+          </tr>
+
+          <tr>
+            <td>5</td>
+            <td class="link-cell"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474805976799" target="_blank">215474805976799</a></td>
+            <td>Jun 23</td>
+            <td>Jun 23</td>
+            <td><span class="badge badge-auto">Auto-resolved</span></td>
+            <td>User needed a workaround for creating property collections; Casey pointed to the Collections and SEO landing pages articles and closed successfully.</td>
+            <td><span class="badge badge-gap-none">None</span></td>
+          </tr>
+
+          <tr>
+            <td>6</td>
+            <td class="link-cell"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474828789659" target="_blank">215474828789659</a></td>
+            <td>Jun 24</td>
+            <td>Jun 24</td>
+            <td><span class="badge badge-auto">Auto-resolved</span></td>
+            <td>User asked how to set up a discounts page; Casey cited the Guesty Checkout article as a source, which is off-topic — a dedicated discounts guide was absent.</td>
+            <td><span class="badge badge-gap-min">Minor</span></td>
+          </tr>
+
+          <tr>
+            <td>7</td>
+            <td class="link-cell"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474832292208" target="_blank">215474832292208</a></td>
+            <td>Jun 24</td>
+            <td>Jun 24</td>
+            <td><span class="badge badge-auto">Auto-resolved</span> <span class="badge badge-reopen">Reopened 1×</span></td>
+            <td>User asked about structured data / schema markup for AI-crawler indexing; Casey answered with SEO meta tag and Aria articles but the conversation reopened once before close.</td>
+            <td><span class="badge badge-gap-min">Minor</span></td>
+          </tr>
+
+          <tr>
+            <td>8</td>
+            <td class="link-cell"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474834230752" target="_blank">215474834230752</a></td>
+            <td>Jun 24</td>
+            <td>Jun 24</td>
+            <td><span class="badge badge-auto">Auto-resolved</span></td>
+            <td>User asked how to set up a StayFi popup/form embed; Casey answered with the StayFi HTML embed article and the conversation closed cleanly.</td>
+            <td><span class="badge badge-gap-none">None</span></td>
+          </tr>
+
+          <tr>
+            <td>9</td>
+            <td class="link-cell"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474841211176" target="_blank">215474841211176</a></td>
+            <td>Jun 25</td>
+            <td>Jun 25</td>
+            <td><span class="badge badge-auto">Auto-resolved</span></td>
+            <td>User asked about setting up a domain redirect; Casey answered with the DNS/redirect guide and received a 4/5 rating — solid resolution.</td>
+            <td><span class="badge badge-gap-none">None</span></td>
+          </tr>
+
+          <tr>
+            <td>10</td>
+            <td class="link-cell"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474853082152" target="_blank">215474853082152</a></td>
+            <td>Jun 26</td>
+            <td>Jun 26</td>
+            <td><span class="badge badge-auto">Auto-resolved</span> <span class="badge badge-reopen">Reopened 1×</span></td>
+            <td>OwnerRez user reported booking dates not showing as available; Casey directed to manual sync articles, conversation reopened once before final close — borderline resolution.</td>
+            <td><span class="badge badge-gap-min">Minor</span></td>
+          </tr>
+
+          <tr>
+            <td>11</td>
+            <td class="link-cell"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474531242733" target="_blank">215474531242733</a></td>
+            <td>Jun 1</td>
+            <td>Jun 27</td>
+            <td><span class="badge badge-escalate">Escalated</span></td>
+            <td>Active-live customer requested a pricing comparison page feature over 89 conversation turns (27 days); Casey offered HTML workarounds but the feature doesn't exist natively, prompting an extended escalation.</td>
+            <td><span class="badge badge-gap-yes">Yes</span></td>
+          </tr>
+
+          <tr>
+            <td>12</td>
+            <td class="link-cell"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474599164703" target="_blank">215474599164703</a></td>
+            <td>Jun 6</td>
+            <td>Jun 27</td>
+            <td><span class="badge badge-escalate">Escalated</span> <span class="badge badge-reopen">Reopened 1×</span></td>
+            <td>Active-live customer reported a direct booking error; Casey cited domain/DNS articles (mismatch to the billing-tier issue at hand), conversation reopened, and required human resolution over 21 days.</td>
+            <td><span class="badge badge-gap-yes">Yes</span></td>
+          </tr>
+
+          <tr>
+            <td>13</td>
+            <td class="link-cell"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474812343471" target="_blank">215474812343471</a></td>
+            <td>Jun 23</td>
+            <td>Jun 27</td>
+            <td><span class="badge badge-escalate">Escalated</span></td>
+            <td>Pre-launch customer asked about linking a second email to their account; Casey provided a "team member access" answer, but an admin stepped in and closed 4 days later — user's actual need (email change) was unaddressed.</td>
+            <td><span class="badge badge-gap-yes">Yes</span></td>
+          </tr>
+
+          <tr>
+            <td>14</td>
+            <td class="link-cell"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474729814712" target="_blank">215474729814712</a></td>
+            <td>Jun 16</td>
+            <td>Jun 27</td>
+            <td><span class="badge badge-escalate">Escalated</span></td>
+            <td>Trial customer's property location was displaying incorrectly on their site; Casey had no knowledge-base match, triggered escalation rule, and an admin resolved it 11 days later.</td>
+            <td><span class="badge badge-gap-yes">Yes</span></td>
+          </tr>
+
+          <tr>
+            <td>15</td>
+            <td class="link-cell"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474660620140" target="_blank">215474660620140</a></td>
+            <td>Jun 12</td>
+            <td>Jun 27</td>
+            <td><span class="badge badge-escalate">Escalated</span> <span class="badge badge-reopen">Reopened 2×</span></td>
+            <td>Active-live customer couldn't get their Privacy Policy page to appear correctly in site versions; required two admins, 15 days, 55 conversation parts, and 2 reopens to resolve.</td>
+            <td><span class="badge badge-gap-yes">Yes</span></td>
+          </tr>
+
+          <tr>
+            <td>16</td>
+            <td class="link-cell"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474873554632" target="_blank">215474873554632</a></td>
+            <td>Jun 28</td>
+            <td>Jun 28</td>
+            <td><span class="badge badge-auto">Auto-resolved</span></td>
+            <td>User asked about Aria AI and what the Sightline Report shows; Casey answered using the two Aria feature articles and closed cleanly with no follow-up.</td>
+            <td><span class="badge badge-gap-none">None</span></td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── SECTION 2: Auto-Resolved Highlights ── -->
+  <div class="section">
+    <h2><span class="icon">✅</span> Section 2 — Auto-Resolved Highlights</h2>
+
+    <div class="pattern-box">
+      <strong>Pattern flagged:</strong> Chat embed/widget questions appeared twice on the same day (Jun 22) from the same user (#1 &amp; #2), spanning 47 + 31 conversation turns. Casey resolved both, but one reopened. This frequency on a single topic suggests the current HTML blocks articles aren't landing clearly for embed use cases.
+    </div>
+    <div class="pattern-box">
+      <strong>Pattern flagged:</strong> Blog Posting Help (#3) took 5 days and 2 reopens to fully close — a strong signal that the blog workflow articles leave users confused mid-process even when Casey is eventually "resolving" it.
+    </div>
+
+    <div class="ar-grid">
+
+      <div class="ar-card">
+        <div class="ar-link"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474791761744" target="_blank">#215474791761744</a></div>
+        <div class="ar-body">
+          <div class="ar-title">Chat embed not working</div>
+          <div class="ar-summary">User couldn't display a third-party chat embed. Casey used the HTML Blocks and Adding Scripts articles. Reopened once before final close.</div>
+          <div class="ar-meta">
+            <span class="badge badge-borderline">Borderline</span>
+            <span class="ar-verdict">Reopen suggests the answer needed more specificity — no dedicated "embed a chat widget" guide exists.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ar-card">
+        <div class="ar-link"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474791908241" target="_blank">#215474791908241</a></div>
+        <div class="ar-body">
+          <div class="ar-title">Chat Widget Issue</div>
+          <div class="ar-summary">Same user (different session, same day) asked about the chat widget more broadly. Casey answered with HTML scripts + blocks articles. No reopen.</div>
+          <div class="ar-meta">
+            <span class="badge badge-borderline">Borderline</span>
+            <span class="ar-verdict">Resolved but duplicated with #1 above — this user kept coming back on the same topic.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ar-card">
+        <div class="ar-link"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474737682118" target="_blank">#215474737682118</a></div>
+        <div class="ar-body">
+          <div class="ar-title">Blog Posting Help</div>
+          <div class="ar-summary">Active-live user needed help writing and publishing blog posts. Conversation ran 5 days, 43 turns, and reopened twice despite Casey referencing the Blog, Email Marketing, and Marketing Hub articles.</div>
+          <div class="ar-meta">
+            <span class="badge badge-borderline">Borderline</span>
+            <span class="ar-verdict">High friction. The article inventory exists but the step-by-step publish workflow is clearly not covered well enough to prevent repeated follow-up.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ar-card">
+        <div class="ar-link"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474805976799" target="_blank">#215474805976799</a></div>
+        <div class="ar-body">
+          <div class="ar-title">Collection creation workaround</div>
+          <div class="ar-summary">User needed to create a themed property collection. Casey answered with Collections and SEO Landing Pages articles.</div>
+          <div class="ar-meta">
+            <span class="badge badge-solid">Solid</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ar-card">
+        <div class="ar-link"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474828789659" target="_blank">#215474828789659</a></div>
+        <div class="ar-body">
+          <div class="ar-title">Discounts Page</div>
+          <div class="ar-summary">User asked how to create a discounts page. Casey cited the Guesty Checkout article among sources — this is off-topic and suggests Casey had to improvise from tangentially-related content.</div>
+          <div class="ar-meta">
+            <span class="badge badge-borderline">Borderline</span>
+            <span class="ar-verdict">No dedicated discounts/promotions page article exists; Casey guessed from adjacent content.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ar-card">
+        <div class="ar-link"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474832292208" target="_blank">#215474832292208</a></td>
+        <div class="ar-body">
+          <div class="ar-title">Schema for AI Crawling</div>
+          <div class="ar-summary">User asked about structured data / schema markup so AI crawlers can index their site properly. Casey answered with the SEO meta tags and Aria articles. Reopened once before close.</div>
+          <div class="ar-meta">
+            <span class="badge badge-borderline">Borderline</span>
+            <span class="ar-verdict">Schema/structured data is an emerging topic for this audience; existing SEO articles don't fully cover it.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ar-card">
+        <div class="ar-link"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474834230752" target="_blank">#215474834230752</a></div>
+        <div class="ar-body">
+          <div class="ar-title">StayFi Integration</div>
+          <div class="ar-summary">User needed to embed a StayFi popup form. Casey used the StayFi embed article directly. Clean close.</div>
+          <div class="ar-meta">
+            <span class="badge badge-solid">Solid</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ar-card">
+        <div class="ar-link"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474841211176" target="_blank">#215474841211176</a></div>
+        <div class="ar-body">
+          <div class="ar-title">Domain Redirect</div>
+          <div class="ar-summary">User asked how to configure a domain redirect. Casey used the Marketing Hub and DNS redirect articles. Closed with a 4/5 user rating.</div>
+          <div class="ar-meta">
+            <span class="badge badge-solid">Solid — 4/5 rating</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ar-card">
+        <div class="ar-link"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474853082152" target="_blank">#215474853082152</a></div>
+        <div class="ar-body">
+          <div class="ar-title">Booking dates not available (OwnerRez)</div>
+          <div class="ar-summary">OwnerRez-connected user couldn't see available booking dates on their site. Casey pointed to manual property sync and OwnerRez setup guides. Reopened once.</div>
+          <div class="ar-meta">
+            <span class="badge badge-borderline">Borderline</span>
+            <span class="ar-verdict">The reopen suggests sync troubleshooting steps weren't conclusive. A dedicated "Why aren't my dates showing?" article would help here.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ar-card">
+        <div class="ar-link"><a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474873554632" target="_blank">#215474873554632</a></div>
+        <div class="ar-body">
+          <div class="ar-title">Aria Sightlines Report</div>
+          <div class="ar-summary">User asked what Aria is and what the Sightline Report means for them. Casey used both Aria feature articles directly and closed cleanly.</div>
+          <div class="ar-meta">
+            <span class="badge badge-solid">Solid</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── SECTION 3: Knowledge Gaps ── -->
+  <div class="section">
+    <h2><span class="icon">🔍</span> Section 3 — Knowledge Gaps &amp; Recommended Articles</h2>
+
+    <!-- Gap 1 -->
+    <div class="gap-card">
+      <h3>Gap 1 — Legal Pages (Privacy Policy / Terms of Service) in the Site Builder</h3>
+      <div class="gap-meta">
+        <span class="badge badge-high">High Priority</span>
+        <a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474660620140" target="_blank" style="font-size:12px;color:#2563eb;">#215474660620140</a>
+      </div>
+      <div class="gap-desc">
+        A live customer couldn't get their Privacy Policy page to render correctly inside site versions. The conversation ran 15 days, involved 2 admins, and reopened twice. There's no article specifically about how legal/policy pages work in the CraftedStays site builder — where to add them, how they update across versions, and what to do when they appear blank.
+      </div>
+      <div class="article-box">
+        <div class="art-title">Suggested Article: "How to Add a Privacy Policy and Terms of Service Page to Your Site"</div>
+        <div class="art-desc">Should cover: where legal pages live in the site builder, how to update them across site versions, why a policy page might appear blank or broken, and how to link them in your site footer. Include screenshots of the correct configuration.</div>
+        <div class="art-audience">Audience: All users (self-serve and white-glove)</div>
+      </div>
+    </div>
+
+    <!-- Gap 2 -->
+    <div class="gap-card">
+      <h3>Gap 2 — Flat Fee Billing Explained</h3>
+      <div class="gap-meta">
+        <span class="badge badge-high">High Priority</span>
+        <a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474802862703" target="_blank" style="font-size:12px;color:#2563eb;">#215474802862703</a>
+      </div>
+      <div class="gap-desc">
+        An active-live customer was confused about what "flat fee billing" means on their plan, even after Casey surfaced the Pricing Plans article. The conversation was escalated, reopened, and merged with another ticket. The existing pricing plans article appears to not clearly distinguish between percentage-of-booking and flat-fee models, or explain when flat-fee kicks in.
+      </div>
+      <div class="article-box">
+        <div class="art-title">Suggested Article: "Understanding Your CraftedStays Bill: Flat Fee vs. Booking-Based Pricing"</div>
+        <div class="art-desc">Should cover: what flat fee means, when it applies (plan tier, property count thresholds, etc.), how charges appear on invoices, how to calculate expected monthly cost, and how to change your plan if needed. A comparison table would help.</div>
+        <div class="art-audience">Audience: Active customers on live plans (especially those with multiple properties)</div>
+      </div>
+    </div>
+
+    <!-- Gap 3 -->
+    <div class="gap-card">
+      <h3>Gap 3 — Direct Booking Error Troubleshooting</h3>
+      <div class="gap-meta">
+        <span class="badge badge-high">High Priority</span>
+        <a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474599164703" target="_blank" style="font-size:12px;color:#2563eb;">#215474599164703</a>
+      </div>
+      <div class="gap-desc">
+        A live customer experienced direct booking errors over 21 days. Casey's responses cited domain/DNS articles that weren't relevant to the actual error — indicating Casey couldn't identify the right answer and improvised. The root cause appeared to be a billing-tier or configuration issue, not a DNS one. A dedicated error-by-error troubleshooting guide is missing.
+      </div>
+      <div class="article-box">
+        <div class="art-title">Suggested Article: "Why Am I Seeing a Direct Booking Error? Step-by-Step Troubleshooting Guide"</div>
+        <div class="art-desc">Should cover: common error types users see when a direct booking fails (payment gateway, date conflicts, property configuration, billing-tier limits), what each error means, who can fix it (user vs. platform), and how to escalate if it's a platform-side issue.</div>
+        <div class="art-audience">Audience: Active — Live customers; white-glove customers in launch phase</div>
+      </div>
+    </div>
+
+    <!-- Gap 4 -->
+    <div class="gap-card">
+      <h3>Gap 4 — Blog Publishing Workflow (Step-by-Step)</h3>
+      <div class="gap-meta">
+        <span class="badge badge-medium">Medium Priority</span>
+        <a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474737682118" target="_blank" style="font-size:12px;color:#2563eb;">#215474737682118</a>
+      </div>
+      <div class="gap-desc">
+        A live customer needed detailed help with creating and publishing blog posts. Even though "Getting Started With Your CraftedStays Blog" and "Marketing Hub &amp; Blog" articles exist, the conversation ran 5 days, 43 turns, and reopened twice. The existing articles appear to cover the what but not the how in enough depth — particularly around publishing, scheduling, images, and the editor workflow.
+      </div>
+      <div class="article-box">
+        <div class="art-title">Suggested Article: "Publishing Your First Blog Post: End-to-End Walkthrough"</div>
+        <div class="art-desc">Should cover: opening the blog editor, adding/formatting content, inserting images (with size specs), adding a featured image, setting publish date vs. draft, publishing vs. scheduling, and how posts appear on the live site. Include annotated screenshots for each step.</div>
+        <div class="art-audience">Audience: All users, especially those new to the Marketing Hub</div>
+      </div>
+    </div>
+
+    <!-- Gap 5 -->
+    <div class="gap-card">
+      <h3>Gap 5 — Third-Party Chat Widget Embedding</h3>
+      <div class="gap-meta">
+        <span class="badge badge-medium">Medium Priority</span>
+        <a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474791761744" target="_blank" style="font-size:12px;color:#2563eb;">#215474791761744</a>
+        &nbsp;
+        <a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474791908241" target="_blank" style="font-size:12px;color:#2563eb;">#215474791908241</a>
+      </div>
+      <div class="gap-desc">
+        Two conversations from the same user on the same day, both about embedding a third-party chat widget (e.g., Tidio, Crisp, Drift, or similar). Casey answered both with the generic HTML Blocks and Scripts articles, but one conversation still reopened. A specific guide on chat widget embedding would prevent this pattern from repeating.
+      </div>
+      <div class="article-box">
+        <div class="art-title">Suggested Article: "How to Embed a Third-Party Chat Widget on Your CraftedStays Site"</div>
+        <div class="art-desc">Should cover: which chat providers are compatible (if any are officially supported), where to place the embed code (site-wide script vs. HTML block), where the widget appears, and common reasons the widget might not display (cache, code placement, CSP issues). Name common platforms (Tidio, Crisp, Intercom, etc.).</div>
+        <div class="art-audience">Audience: Self-serve users comfortable with third-party integrations</div>
+      </div>
+    </div>
+
+    <!-- Gap 6 -->
+    <div class="gap-card">
+      <h3>Gap 6 — Property Location Display / Bug Communication</h3>
+      <div class="gap-meta">
+        <span class="badge badge-medium">Medium Priority</span>
+        <a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474729814712" target="_blank" style="font-size:12px;color:#2563eb;">#215474729814712</a>
+      </div>
+      <div class="gap-desc">
+        A trial customer's property location showed incorrectly. Casey had no knowledge-base match and immediately escalated. Without a "known issues" or "platform status" page, users get no self-serve answer for platform-side bugs and must wait for a human — which took 11 days in this case.
+      </div>
+      <div class="article-box">
+        <div class="art-title">Suggested Article: "Property Details Not Showing Correctly? What to Check and When to Contact Support"</div>
+        <div class="art-desc">Should cover: how property data syncs from the PMS to the site, common display issues (location, name, images) and how to force a sync, when to clear cache, and when a discrepancy is a known platform bug vs. a configuration problem. Link to a status page if one exists.</div>
+        <div class="art-audience">Audience: Trial users and new active customers</div>
+      </div>
+    </div>
+
+    <!-- Gap 7 -->
+    <div class="gap-card">
+      <h3>Gap 7 — Account Email Management / Linking a Second Login</h3>
+      <div class="gap-meta">
+        <span class="badge badge-medium">Medium Priority</span>
+        <a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474812343471" target="_blank" style="font-size:12px;color:#2563eb;">#215474812343471</a>
+      </div>
+      <div class="gap-desc">
+        A pre-launch user asked about linking a different email address to their account. Casey answered with the "Add Team Members" article — which is about a different workflow (sharing access, not changing login email). The user's need (changing or linking a personal email) was not resolved by Casey and required admin involvement 4 days later.
+      </div>
+      <div class="article-box">
+        <div class="art-title">Suggested Article: "Managing Your Account Email: How to Change, Add, or Link Login Emails"</div>
+        <div class="art-desc">Should cover: whether it's possible to change the primary login email, how to link a second email or Google/SSO account, the difference between adding a team member vs. managing your own login credentials, and who to contact if the option isn't available in-app.</div>
+        <div class="art-audience">Audience: All users (self-serve and white-glove)</div>
+      </div>
+    </div>
+
+    <!-- Gap 8 -->
+    <div class="gap-card">
+      <h3>Gap 8 — Pricing Comparison Page / Feature Workaround</h3>
+      <div class="gap-meta">
+        <span class="badge badge-low">Low Priority</span>
+        <a href="https://app.intercom.com/a/inbox/_/inbox/conversation/215474531242733" target="_blank" style="font-size:12px;color:#2563eb;">#215474531242733</a>
+      </div>
+      <div class="gap-desc">
+        A live customer spent 27 days and 89 conversation turns trying to build a pricing comparison page between properties. There's no native feature for this — Casey referenced HTML blocks as a workaround — but without a proper "here's how to do it manually" guide, the conversation dragged on and was ultimately resolved by a human. This is likely a recurring request.
+      </div>
+      <div class="article-box">
+        <div class="art-title">Suggested Article: "Building a Pricing Comparison Page Using HTML Blocks"</div>
+        <div class="art-desc">Should cover: why a native pricing comparison widget doesn't exist (or when it might be on the roadmap), and a step-by-step guide to building a basic comparison table using HTML blocks — including a sample code snippet. Target users who want to highlight rate differences across properties.</div>
+        <div class="art-audience">Audience: Active — Live customers, self-serve power users</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Priority List ── -->
+  <div class="section">
+    <h2><span class="icon">🎯</span> Top Priority Articles to Create — Ranked by Impact</h2>
+    <ul class="priority-list">
+      <li>
+        <div class="priority-num">1</div>
+        <div class="priority-content">
+          <div class="p-title">"How to Add a Privacy Policy and Terms of Service Page to Your Site"</div>
+          <div class="p-why">Highest escalation burden this week — 15 days, 2 admins, 2 reopens. A live customer issue with no self-serve answer.</div>
+        </div>
+      </li>
+      <li>
+        <div class="priority-num">2</div>
+        <div class="priority-content">
+          <div class="p-title">"Understanding Your CraftedStays Bill: Flat Fee vs. Booking-Based Pricing"</div>
+          <div class="p-why">Billing confusion with live customers is high-stakes; escalated, merged, reopened. Existing pricing article is insufficient.</div>
+        </div>
+      </li>
+      <li>
+        <div class="priority-num">3</div>
+        <div class="priority-content">
+          <div class="p-title">"Why Am I Seeing a Direct Booking Error? Step-by-Step Troubleshooting Guide"</div>
+          <div class="p-why">21-day escalation for a live customer; Casey cited irrelevant articles, indicating a total knowledge gap. Direct booking errors are high-impact by nature.</div>
+        </div>
+      </li>
+      <li>
+        <div class="priority-num">4</div>
+        <div class="priority-content">
+          <div class="p-title">"Publishing Your First Blog Post: End-to-End Walkthrough"</div>
+          <div class="p-why">5 days, 43 turns, 2 reopens — the existing blog articles exist but aren't granular enough. High frequency question across the user base.</div>
+        </div>
+      </li>
+      <li>
+        <div class="priority-num">5</div>
+        <div class="priority-content">
+          <div class="p-title">"How to Embed a Third-Party Chat Widget on Your CraftedStays Site"</div>
+          <div class="p-why">Two conversations in one day from one user on the same topic is a strong signal. A targeted article would allow Casey to resolve these cleanly without improvising from generic HTML blocks content.</div>
+        </div>
+      </li>
+      <li>
+        <div class="priority-num">6</div>
+        <div class="priority-content">
+          <div class="p-title">"Property Details Not Showing Correctly? What to Check and When to Contact Support"</div>
+          <div class="p-why">Trial user with a 11-day escalation. Casey had no match for a property display bug — a triage article would at least set expectations and give users self-serve steps.</div>
+        </div>
+      </li>
+      <li>
+        <div class="priority-num">7</div>
+        <div class="priority-content">
+          <div class="p-title">"Managing Your Account Email: How to Change, Add, or Link Login Emails"</div>
+          <div class="p-why">Casey gave the wrong answer (team members article) for an account email question — a simple mismatch that an article would fix.</div>
+        </div>
+      </li>
+      <li>
+        <div class="priority-num">8</div>
+        <div class="priority-content">
+          <div class="p-title">"Building a Pricing Comparison Page Using HTML Blocks"</div>
+          <div class="p-why">Low probability of being a one-off — pricing comparison is a common request for property management sites. A workaround guide would deflect future 27-day conversations.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <p style="text-align:center;font-size:12px;color:#9ca3af;margin-top:8px;">
+    CraftedStays · Casey AI Weekly Review · Generated June 28, 2026
+  </p>
+
+</div>
+</body>
+</html>
